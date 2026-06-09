@@ -26,9 +26,8 @@
     let activeAudioOscillator = null;
     let audioEnabled = true;
 
-    // Display video for selected pulsar
-    let displayVideo;
-    let pulsarVideo; // Video element for info panel
+    // Video element for info panel
+    let pulsarVideo;
 
     // Pulsar management
     const pulsars = [];
@@ -56,18 +55,6 @@
 
     console.log(`Loading ${pulsarData.length} pulsars...`);
     // console.log(`Fast: ${pulsarStats.fastPulsars}, Medium: ${pulsarStats.mediumPulsars}, Slow: ${pulsarStats.slowPulsars}`);
-
-    // Initialize display video for pulsar information panel
-    function initDisplayVideo() {
-      displayVideo = document.getElementById('pulsar-display-video');
-      displayVideo.addEventListener('loadeddata', () => {
-        console.log('Pulsar display video loaded successfully');
-      });
-      
-      displayVideo.addEventListener('error', (e) => {
-        console.error('Error loading pulsar display video:', e);
-      });
-    }
 
     // Initialize video for info panel
     function initVideo() {
@@ -505,7 +492,7 @@
             distance: distance,
             gl: pulsarInfo.GL,
             gb: pulsarInfo.GB,
-            dm: 0, // Default value
+            dm: pulsarInfo.DM || 0,
             originalScale: size,
             color: color.clone(),
             originalPosition: new THREE.Vector3(x, y, z)
@@ -563,7 +550,9 @@
         const videoElement = document.getElementById('pulsar-video');
         if (videoElement) {
           videoElement.style.display = 'block';
-          pulsarVideo.play();
+          pulsarVideo.play().catch(err => {
+            console.warn('Video play failed (user interaction may be needed):', err);
+          });
         }
         console.log(`Adjusted video speed: ${clampedSpeed.toFixed(2)}x for ${period.toFixed(3)}s period`);
       }

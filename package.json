@@ -1,0 +1,19 @@
+{
+  "name": "pulsar-galaxy-explorer",
+  "version": "2.0.0",
+  "description": "Interactive 3D visualization of pulsars in the Milky Way",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch-data": "python3 scripts/fetch_atnf_data.py",
+    "fetch-data:force": "python3 scripts/fetch_atnf_data.py --force",
+    "fetch-data:venv": "/tmp/psrcat_env/bin/python3 scripts/fetch_atnf_data.py",
+    "fetch-data:venv:force": "/tmp/psrcat_env/bin/python3 scripts/fetch_atnf_data.py --force",
+    "preview": "python3 -m http.server 8000"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "license": "MIT"
+}

@@ -98,9 +98,14 @@ console.log(`Data written to ${outputPath}`);
 
 // Also output a smaller sample for faster loading during development
 const sampleSize = 100;
-const sampleData = pulsarData
-    .sort(() => Math.random() - 0.5) // Shuffle the array
-    .slice(0, sampleSize);
+const sampleData = (() => {
+    const arr = [...pulsarData];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr.slice(0, sampleSize);
+})();
 
 const sampleOutputPath = path.join(process.cwd(), 'sample_pulsar_data.js');
 const sampleContent = `// Sample of processed pulsar data (${sampleSize} pulsars)

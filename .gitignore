@@ -42,3 +42,10 @@ build/
 # Qodo AI
 .qodo/
 history.txt
+
+# Data pipeline cache
+scripts/.last_fetch_timestamp
+
+# Python virtual env
+/psrcat_env/
+/tmp/psrcat_env/

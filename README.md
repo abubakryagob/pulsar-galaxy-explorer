@@ -1,8 +1,8 @@
 # 🌌 Pulsar Galaxy Explorer
 
-An interactive 3D visualization of pulsars in our galaxy with real astronomical data, authentic audio frequencies, and actual pulsar emission videos.
+An interactive 3D visualization of pulsars in our galaxy with live data from the ATNF Pulsar Catalogue, authentic audio frequencies, and actual pulsar emission videos.
 
-![Pulsar Galaxy Explorer](https://img.shields.io/badge/WebGL-Three.js-brightgreen) ![Audio](https://img.shields.io/badge/Audio-Web_Audio_API-blue) ![Data](https://img.shields.io/badge/Data-4342_Pulsars-orange)
+![Pulsar Galaxy Explorer](https://img.shields.io/badge/WebGL-Three.js-brightgreen) ![Audio](https://img.shields.io/badge/Audio-Web_Audio_API-blue) ![Data](https://img.shields.io/badge/Data-ATNF+psrqpy-orange)
 
 ## ✨ Features
 
@@ -87,10 +87,18 @@ pulsar-galaxy-explorer/
 - **WebGL**: Hardware-accelerated graphics
 
 ### **Data Processing**
-- Source: Astronomical pulsar catalogs
-- Format: CSV → JavaScript array
-- Validation: Coordinates, periods, distances
+- Source: ATNF Pulsar Catalogue (live via `psrqpy`)
+- Coordinates: Galactic coordinates computed from RAJ/DECJ via astropy
+- Distances: Real ATNF distances when available; estimated from DM otherwise
+- Pipeline: `scripts/fetch_atnf_data.py` → `assets/data/processed_pulsar_data.js`
+- Auto-refresh: Re-fetches from ATNF after 30 days (use `--force` to override)
 - Statistics: Fast/Medium/Slow categorization
+
+**To refresh data from the ATNF catalog:**
+```bash
+# Requires: pip install psrqpy
+python3 scripts/fetch_atnf_data.py --force
+```
 
 ### **Performance Optimizations**
 - Chunked loading for 4,000+ objects
