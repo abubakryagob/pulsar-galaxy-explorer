@@ -5,6 +5,7 @@
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
     import { pulsarData } from '../data/processed_pulsar_data.js';
+    import { galaxyStars } from '../data/galaxy_stars.js';
 
     // Error handling
     window.addEventListener('error', function(e) {
@@ -38,9 +39,6 @@
 
     // Configuration
     const CONFIG = {
-      galaxyRadius: 50,
-      galaxyThickness: 8,
-      starCount: 5000,
       pulsarSizeRange: [0.08, 0.3],
       fastPulsarThreshold: 0.1,
       slowPulsarThreshold: 1.0,
@@ -395,26 +393,23 @@
       });
     }
 
-    // Create starfield background
+    // Create starfield background from pre-generated galaxy data
     function createStarfield() {
       const starGeometry = new THREE.BufferGeometry();
-      const starPositions = new Float32Array(CONFIG.starCount * 3);
-      const starColors = new Float32Array(CONFIG.starCount * 3);
+      const count = galaxyStars.length;
+      const starPositions = new Float32Array(count * 3);
+      const starColors = new Float32Array(count * 3);
+      const starSizes = new Float32Array(count);
       
-      for (let i = 0; i < CONFIG.starCount; i++) {
-        // Galaxy disk distribution
-        const radius = Math.sqrt(Math.random()) * CONFIG.galaxyRadius;
-        const angle = Math.random() * Math.PI * 2;
-        const height = (Math.random() - 0.5) * CONFIG.galaxyThickness;
-        
-        starPositions[i * 3] = Math.cos(angle) * radius;
-        starPositions[i * 3 + 1] = height;
-        starPositions[i * 3 + 2] = Math.sin(angle) * radius;
-        
-        // Bluish white colors
-        starColors[i * 3] = 0.8 + Math.random() * 0.2;     // R
-        starColors[i * 3 + 1] = 0.8 + Math.random() * 0.2; // G
-        starColors[i * 3 + 2] = 1.0;                       // B
+      for (let i = 0; i < count; i++) {
+        const s = galaxyStars[i];
+        starPositions[i * 3] = s.x;
+        starPositions[i * 3 + 1] = s.y;
+        starPositions[i * 3 + 2] = s.z;
+        starColors[i * 3] = s.r;
+        starColors[i * 3 + 1] = s.g;
+        starColors[i * 3 + 2] = s.b;
+        starSizes[i] = s.size;
       }
       
       starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
@@ -424,7 +419,8 @@
         size: 0.1,
         vertexColors: true,
         transparent: true,
-        opacity: 0.8
+        opacity: 0.8,
+        sizeAttenuation: true
       });
       
       starfield = new THREE.Points(starGeometry, starMaterial);
