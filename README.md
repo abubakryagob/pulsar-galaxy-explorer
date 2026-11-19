@@ -9,6 +9,12 @@ An interactive 3D visualization of **4,355 neutron stars** in our galaxy — pul
 
 ---
 
+## 📸 Preview
+
+![Pulsar Galaxy Explorer interface](Pulsar_Galaxy_Explorer.png)
+
+---
+
 ## ✨ Features
 
 ### 🔬 Scientific Data Pipeline
